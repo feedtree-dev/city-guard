@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>City Guard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{box-sizing:border-box;font-family:system-ui,Segoe UI}
+body{
+  margin:0;min-height:100vh;
+  background:linear-gradient(160deg,#05080f,#0b1224);
+  display:flex;justify-content:center;align-items:center;
+  color:#fff;
+}
+
+/* ===== INTRO ===== */
+.intro{
+  text-align:center;
+  background:#0e162b;
+  padding:30px;
+  border-radius:18px;
+  max-width:420px;
+  box-shadow:0 0 40px rgba(0,255,255,.15);
+}
+.intro h1{color:#00f7ff;margin-bottom:10px}
+.intro p{opacity:.8;font-size:14px}
+.intro button{
+  margin-top:20px;
+  padding:14px 26px;
+  font-size:16px;
+  border:none;border-radius:14px;
+  background:#00f7ff;color:#000;
+  cursor:pointer
+}
+
+/* ===== GAME ===== */
+.game{
+  display:none;
+  width:100%;max-width:440px;
+  background:#0e162b;
+  border-radius:18px;
+  padding:20px;
+  box-shadow:0 0 50px rgba(0,255,255,.15);
+}
+header{text-align:center}
+header h1{margin:0;color:#00f7ff;letter-spacing:2px}
+
+.stats{
+  display:flex;gap:10px;margin:16px 0
+}
+.stat{
+  flex:1;background:#101b38;
+  border-radius:12px;padding:10px;
+  text-align:center;font-size:12px
+}
+.stat span{display:block;font-size:18px;font-weight:700}
+
+.event{
+  background:linear-gradient(135deg,#1a2450,#0c132d);
+  border-radius:16px;padding:18px;
+  text-align:center;margin-bottom:14px;
+}
+.event h2{margin:0 0 8px;color:#ffce00}
+.event p{margin:0;font-size:14px}
+
+.actions{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px
+}
+button.action{
+  border:none;padding:14px;border-radius:14px;
+  font-size:14px;color:#fff;cursor:pointer;
+}
+.police{background:#2b6cff}
+.fire{background:#ff4d2b}
+.med{background:#2bff8a;color:#000}
+.ignore{background:#555}
+
+.message{text-align:center;margin-top:12px;font-size:13px}
+
+footer{
+  margin-top:12px;
+  text-align:center;
+  font-size:11px;
+  opacity:.6
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div class="intro" id="intro">
+  <h1>City Guard</h1>
+  <p>
+    This game was developed by <b>Tree</b><br>
+    Wish you enjoy 🌟
+  </p>
+  <button onclick="startGame()">Start Game</button>
+</div>
+
+<!-- GAME -->
+<div class="game" id="game">
+<header>
+  <h1>CITY GUARD</h1>
+</header>
+
+<div class="stats">
+  <div class="stat">Score<span id="score">0</span></div>
+  <div class="stat">Time<span id="time">60</span></div>
+</div>
+
+<div class="event">
+  <h2 id="title"></h2>
+  <p id="text"></p>
+</div>
+
+<div class="actions">
+  <button class="action police" onclick="act('police')">🚓 Police</button>
+  <button class="action fire" onclick="act('fire')">🔥 Fire</button>
+  <button class="action med" onclick="act('med')">🚑 Medic</button>
+  <button class="action ignore" onclick="act('ignore')">❌ Ignore</button>
+</div>
+
+<div class="message" id="msg"></div>
+
+<footer>© 2026 Tree — All Rights Reserved</footer>
+</div>
+
+<script>
+let score=0,time=60
+const events=[
+{t:"Robbery",d:"Armed robbery reported!",c:"police"},
+{t:"Fire",d:"Building on fire!",c:"fire"},
+{t:"Injury",d:"Citizen needs medical help!",c:"med"},
+{t:"Noise",d:"Minor disturbance.",c:"ignore"}
+]
+let cur={}
+
+function startGame(){
+  intro.style.display="none"
+  game.style.display="block"
+  newEvent()
+}
+
+function newEvent(){
+  cur=events[Math.floor(Math.random()*events.length)]
+  title.textContent=cur.t
+  text.textContent=cur.d
+}
+
+function act(a){
+  if(a===cur.c){
+    score+=10
+    msg.textContent="✔ Correct decision!"
+  }else{
+    msg.textContent="✖ Wrong decision!"
+  }
+  scoreEl.textContent=score
+  newEvent()
+}
+
+const scoreEl=document.getElementById("score")
+const timeEl=document.getElementById("time")
+
+setInterval(()=>{
+  time--
+  timeEl.textContent=time
+  if(time<=0){
+    game.innerHTML=`
+      <h2 style="text-align:center;color:#00f7ff">Time Up!</h2>
+      <p style="text-align:center">Final Score: <b>${score}</b></p>
+      <button onclick="location.reload()" style="width:100%;padding:14px;border-radius:14px;background:#00f7ff">Play Again</button>
+      <footer style="margin-top:10px">© 2026 Tree</footer>
+    `
+  }
+},1000)
+</script>
+
+</body>
+</html>
